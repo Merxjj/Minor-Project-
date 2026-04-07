@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+
+*{
+    font-family: 'Poppins', sans-serif;
+
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+}
+
+
+body{
+    background-image: url('editimage.jpg');
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+h1{
+    position: relative;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #333;
+    font-size: 2rem;
+}
+
+ 
+.container.disable :where(.editor-panel, .save-image, .reset-image){
+    opacity: 0.2;
+} 
+
+ 
+.container{
+    width: 800px;
+    background-color: white;
+    padding: 30px;
+    box-shadow: 1px 1px 10px #00000052;
+    border-radius: 20px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+
+.editor-panel{
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 15px;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+}
+
+
+.editor-panel .rotate{
+    margin-top: 15p;
+}
+
+button{
+    border-radius: 10px;
+}
+button:hover{
+    background-color: rgba(202, 16, 186, 0.616);
+}
+
+label{
+    margin-bottom: 5px;
+    display: block;
+    opacity: 0.4;
+}
+
+.filter-info{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.slider input{
+    margin-top: 5px;
+    width: 100%;
+    accent-color: rgba(202, 16, 187, 0.822);
+}
+
+.editor-panel .filter .options{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.editor-panel .filter .options button{
+    width: calc(50% - 5px);
+    padding: 8px;
+    margin-top: 6px;
+    border-color: rgba(0,0,0,0.2);
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.editor-panel .filter .options button:hover{
+    background-color: rgba(202, 16, 187, 0.822);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.editor-panel .filter .options button.active{
+    background-color: rgba(202, 16, 187, 0.822);
+    border-color: rgba(202, 16, 187, 0.822);
+    color: white; 
+    border-color: lch(0% 0 0 / 0.2);
+}
+
+.rotate .options{   
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rotate .options button{
+    width: calc(50% - 5px);
+    padding: 8px;
+    margin-top: 6px;
+    border-color: rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+
+
+.editor-panel .slider{
+    margin-top: 15p;
+}
+
+
+
+.wrapper{
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+    .controls{
+        position: relative;
+        z-index: 3;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+.controls button{ 
+    border-color: rgba(0,0,0,0.2);
+    padding: 8px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: revert;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.controls button:hover {
+    background-color: rgba(202, 16, 187, 0.822);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.controls button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.controls .row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+.save-image{
+    margin-left: 8px;
+}
+
+
+.preview-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 20px;
+    flex: 1;
+    min-width: 300px;
+}
+
+img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.crop-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(202, 16, 187, 0.822);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.crop-btn:hover {
+    background: rgba(202, 16, 187, 0.9);
+}
+
+.crop-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.crop-area {
+    position: absolute;
+    border: 2px dashed #fff;
+    cursor: move;
+    width: 200px;
+    height: 200px;
+    background: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    touch-action: none;
+}
+
+.done-crop {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(202, 16, 187, 0.822);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.done-crop:hover {
+    background: rgba(202, 16, 187, 0.9);
+}
+
+.row input{ 
+display: none;}
+
+
+
+/* CSS */
+
+/* Media Queries for Responsive Design */
+@media screen and (max-width: 900px) {
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+    
+    .container {
+        width: 95%;
+        padding: 20px;
+        margin: 15px auto;
+    }
+    
+    .editor-panel .filter .options button {
+        width: calc(100% / 2 - 10px);
+    }
+    
+    .rotate .options button {
+        width: calc(100% / 2 - 10px);
+    }
+    
+    .controls button {
+        width: 100%;
+    }
+    
+    .wrapper {
+        flex-direction: column;
+    }
+    
+    .editor-panel {
+        max-width: 100%;
+    }
+    
+    .preview-image {
+        min-height: 350px;
+        padding: 15px;
+    }
+    
+    img {
+        max-height: 350px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        margin: 10px auto;
+    }
+    
+    .editor-panel .filter .options button {
+        width: 100%;
+    }
+    
+    .rotate .options button {
+        width: 100%;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    .controls .row {
+        width: 100%;
+    }
+    
+    .save-image {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    .preview-image {
+        min-height: 300px;
+        padding: 10px;
+    }
+    
+    img {
+        max-height: 300px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    h1 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+    }
+    
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .editor-panel {
+        padding: 10px;
+    }
+    
+    button {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
